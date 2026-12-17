@@ -195,8 +195,7 @@
         <!-- ==================== 1. 封面與結論先行 ==================== -->
         <section class="space-y-5">
             <div class="hero-bg print-color rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
-                <div class="relative z-10 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
-                    <div class="max-w-4xl space-y-5 flex-1">
+                <div class="relative z-10 max-w-4xl space-y-5">
                         <!-- 報告標籤 -->
                         <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
                             <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30">部門改善計畫書・採購部</span>
@@ -231,18 +230,6 @@
                                 <span class="px-3 py-1 rounded-lg bg-red-600 text-white">1 位跨部門兼任備援（防單點斷鏈）</span>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- 手舞足道完整品牌標誌卡 -->
-                    <div class="print-color shrink-0 self-start lg:self-center bg-white rounded-2xl px-4 py-3 sm:px-6 sm:py-5 shadow-lg border border-white/80 flex flex-row lg:flex-col items-center gap-3.5 lg:gap-1.5 text-slate-900">
-                        <svg class="w-12 h-12 sm:w-20 sm:h-20 lg:w-24 lg:h-24 text-black shrink-0" fill="currentColor" aria-label="手舞足道企業標誌">
-                            <use href="#swzd-emblem"></use>
-                        </svg>
-                        <div class="flex flex-col items-start lg:items-center">
-                            <div class="font-brand-brush text-2xl sm:text-3xl leading-none tracking-[0.12em] text-black">手舞足道</div>
-                            <div class="font-brand-serif text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-slate-800 mt-1">SHOUWUZUDAO</div>
-                        </div>
-                    </div>
                 </div>
             </div>
 
@@ -266,10 +253,10 @@
                 <div class="exec-card rounded-2xl p-5 border-red-200 bg-red-50/40">
                     <div class="text-xs font-semibold text-red-600 flex items-center gap-1.5">
                         <span class="w-2 h-2 rounded-full bg-red-600"></span>
-                        緊急紅燈・總倉積壓估計
+                        緊急紅燈・總倉積壓金額
                     </div>
-                    <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-red-600" id="heroRiskAmount">~50.8–60.9 萬</div>
-                    <p class="mt-1 text-xs text-slate-600">總倉約 <strong class="text-red-600">10,151 包滴雞精</strong>｜效期至 <strong class="text-red-600">2028/04/05</strong>（剩約 15.6 月）</p>
+                    <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-red-600" id="heroRiskAmount">NT$ 76.1 萬</div>
+                    <p class="mt-1 text-xs text-slate-600">總倉約 <strong class="text-red-600">10,151 包滴雞精</strong>（固定 $75／包）｜效期至 <strong class="text-red-600">2028/04/05</strong>（剩約 15.6 月）</p>
                 </div>
             </div>
         </section>
@@ -295,17 +282,15 @@
                         <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">滴雞精 總倉積壓與效期倒數</h3>
                     </div>
 
-                    <!-- 單價互動試算器 -->
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col sm:items-end gap-2">
-                        <div class="text-[11px] font-semibold text-slate-500">估算單位成本（不含額外包材）</div>
-                        <div class="flex items-center gap-1.5 no-print" id="priceBtnGroup">
-                            <button type="button" data-price="50" class="price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">$50 / 包</button>
-                            <button type="button" data-price="55" class="price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-red-600 shadow-sm transition cursor-pointer">$55 / 包</button>
-                            <button type="button" data-price="60" class="price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">$60 / 包</button>
+                    <!-- 固定單位成本顯示 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 sm:px-4 flex flex-col sm:items-end gap-1.5">
+                        <div class="inline-flex items-center gap-1.5">
+                            <span class="text-[11px] font-semibold text-slate-500">固定單位成本</span>
+                            <span class="px-2.5 py-0.5 rounded-lg text-xs font-bold bg-red-600 text-white shadow-sm print-color">NT$ 75 / 包</span>
                         </div>
                         <div class="text-right">
-                            <span class="text-xs text-slate-500">推估積壓金額：</span>
-                            <span class="text-xl font-extrabold text-red-600" id="riskTotalValue">NT$ 558,305</span>
+                            <span class="text-xs text-slate-500">總積壓金額：</span>
+                            <span class="text-xl font-extrabold text-red-600" id="riskTotalValue">NT$ 761,325</span>
                         </div>
                     </div>
                 </div>
@@ -323,7 +308,7 @@
                                 </div>
                                 <div class="text-right">
                                     <div class="font-bold text-red-600">3,840 包</div>
-                                    <div class="text-[11px] text-slate-500" id="costShiquan">NT$ 211,200</div>
+                                    <div class="text-[11px] text-slate-500" id="costShiquan">NT$ 288,000</div>
                                 </div>
                             </div>
                             <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
@@ -333,7 +318,7 @@
                                 </div>
                                 <div class="text-right">
                                     <div class="font-bold text-slate-900">3,184 包</div>
-                                    <div class="text-[11px] text-slate-500" id="costOriginal">NT$ 175,120</div>
+                                    <div class="text-[11px] text-slate-500" id="costOriginal">NT$ 238,800</div>
                                 </div>
                             </div>
                             <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
@@ -343,7 +328,7 @@
                                 </div>
                                 <div class="text-right">
                                     <div class="font-bold text-slate-900">3,127 包</div>
-                                    <div class="text-[11px] text-slate-500" id="costCollagen">NT$ 171,985</div>
+                                    <div class="text-[11px] text-slate-500" id="costCollagen">NT$ 234,525</div>
                                 </div>
                             </div>
                             <div class="pt-1 flex justify-between text-[11px] text-slate-500 px-1">
@@ -443,7 +428,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch text-xs">
                         <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5">
                             <div class="font-bold text-slate-900">1. 22 家門市／總監</div>
-                            <p class="text-slate-600 leading-relaxed">週四／週一下單，無整單滿箱防呆，總監易漏審；特殊單位如 <strong class="text-red-600">Kelvin</strong> 須手動開關限制。</p>
+                            <p class="text-slate-600 leading-relaxed">週四／週一下單，無整單滿箱防呆，總監易漏審；特殊單位如 <strong class="text-red-600">Kelvin／電商</strong> 須手動開關限制。</p>
                         </div>
                         <div class="rounded-2xl bg-red-50 border border-red-200 p-3.5 space-y-1.5">
                             <div class="font-bold text-red-700">2. 採購 3 人（高度集中老手）</div>
@@ -735,11 +720,6 @@
         <!-- ==================== 分頁二：會計部（待建構） ==================== -->
         <section id="dept-accounting" class="dept-panel hidden" aria-label="會計部改善計畫">
             <div class="exec-card rounded-3xl p-10 sm:p-16 text-center space-y-4">
-                <div class="w-20 h-20 mx-auto rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center p-2.5">
-                    <svg class="w-full h-full text-slate-400" fill="currentColor" aria-label="手舞足道標誌">
-                        <use href="#swzd-emblem"></use>
-                    </svg>
-                </div>
                 <div class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
                     會計部改善計畫
                 </div>
@@ -752,9 +732,6 @@
 
         <!-- ==================== 頁尾 ==================== -->
         <footer class="border-t border-slate-200 pt-5 pb-10 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
-            <svg class="w-5 h-5 text-slate-500 shrink-0" fill="currentColor" aria-hidden="true">
-                <use href="#swzd-emblem"></use>
-            </svg>
             <span>手舞足道｜部門改善計畫書｜內部管理層呈報文件｜整理日期：2026-12-17｜支援列印與互動決策記錄</span>
         </footer>
     </main>
@@ -785,7 +762,7 @@
 
             const PAIN_POINTS = [
                 { id: 1, title: '現況規模與人力失衡', badge: '假性充足', badgeCls: 'bg-slate-100 text-slate-700', summary: '管理 22 家門市、約 150 家建檔廠商（每月北中南約 50 家常態往來）。團隊 1 位 6 年老手＋2 位新人（1 月／4 月），核心判斷與覆核全壓在老手身上。' },
-                { id: 2, title: '門市下單無前端防呆', badge: '退單耗時', badgeCls: 'bg-red-100 text-red-700', summary: '週四／週一下單後總監未必熟各廠規則。系統無「混搭滿箱」限制：花茶／花沐然（250 分裝、1,000 包湊箱）、煮湯包（30 大包）、雞湯（30 包／箱）；特殊單位如 Kelvin／電商竟然須手動開關限制。採購無最終修改權，退回重跑每週耗約 1 小時且時間破碎。' },
+                { id: 2, title: '門市下單無前端防呆', badge: '退單耗時', badgeCls: 'bg-red-100 text-red-700', summary: '週四／週一下單後總監未必熟各廠規則。系統無「混搭滿箱」限制：花茶／花莯然（250 分裝、1,000 包湊箱）、煮湯包（30 大包）、雞湯（30 包／箱）；特殊單位如 Kelvin／電商須手動開關限制。採購無最終修改權，退回重跑每週耗約 1 小時且時間破碎。' },
                 { id: 3, title: 'LINE 群組逐一貼單派單', badge: '最耗時第 1 項', badgeCls: 'bg-red-100 text-red-700', summary: '一廠商一群組，採購須把 22 店訂單整理貼到約 50 家群組或填廠商表單（自動化預估每日省 2～3 小時）。多數廠商拒學我方後台；個人／公務 LINE 訊息亦不利交接。' },
                 { id: 4, title: '開辦與低頻設備無建檔', badge: '規格斷鏈', badgeCls: 'bg-amber-100 text-amber-800', summary: '生財器具、維修品、制服與淘寶貨（1～10 年才買一次）常由主管或老闆先行購買未經採購建檔；未來更換無尺寸規格照片，須重新詢問與比價。' },
                 { id: 5, title: '主數據靠經驗與歷史遺失', badge: '新人難上手', badgeCls: 'bg-amber-100 text-amber-800', summary: '系統更換過約 3 次，舊備註分散；現行系統只記當下價格，無歷史報價歷程。不同區門市供貨商不同，過去手工編制各店條碼本；替代品切換未公告造成盤點混淆。' },
@@ -798,7 +775,7 @@
             ];
 
             const SOLUTIONS = [
-                { priority: 'P0', num: '01', title: '門市下單規則引擎與權限', owner: '資訊・營運・採購', problem: '混搭滿箱漏檢、退單來回等回覆、Kelvin 須手動開關限制。', action: '前端鎖定「整單最低量＋混搭滿箱」未符禁送；開立 Kelvin／電商白名單；異常數量紅字警示；賦予採購最終修改權（留紀錄）；硬性截單逾時排下週並連動總監績效。', impact: '消除退單重跑與等待破碎工時，每週至少省 1 小時以上。' },
+                { priority: 'P0', num: '01', title: '門市下單規則引擎與權限', owner: '資訊・營運・採購', problem: '混搭滿箱漏檢、退單來回等回覆、Kelvin／電商須手動開關限制。', action: '前端鎖定「整單最低量＋混搭滿箱」未符禁送；開立 Kelvin／電商白名單；異常數量紅字警示；賦予採購最終修改權（留紀錄）；硬性截單逾時排下週並連動總監績效。', impact: '消除退單重跑與等待破碎工時，每週至少省 1 小時以上。' },
                 { priority: 'P0', num: '02', title: '一鍵彙總派單與連假公告', owner: '資訊・採購', problem: '逐群貼約 50 家廠商 LINE 群組最耗時，廠商拒學新系統。', action: '系統依廠商自動彙整 22 店成 1 份，透過 Email／官方 LINE API／PDF 一鍵發送並留存回覆紀錄；內建連假與年節各廠截單公告板。', impact: '下單日預估每日省下 2～3 小時重複貼單工時。' },
                 { priority: 'P0', num: '03', title: '商品／開辦品主數據建檔', owner: '採購新人・營運', problem: '開辦設備無規格照片、歷史價格無紀錄、條碼本逐店重做。', action: '匯入現況資料並清除冗欄，納入開辦品尺寸、位置、照片、保固；保留歷史價格與生效日；全集團統一編碼與排序，停用低效公務機強迫掃碼。', impact: '知識去個人化，讓新人與備援人員快速上手。' },
                 { priority: 'P1', num: '04', title: 'BOM 多段成本拆分與歷程', owner: '資訊・採購・財務', problem: '茶包／周邊約 4 段成本混在單一成本價，手算換算容易錯。', action: '建立原料／包材／標籤／代工拆解子表，對應各自廠商與付款模式（整批先付與月結實出），同步呈現門市價、總部毛利與應付金額。', impact: '消滅人工反推換算與代工請款爭議。' },
@@ -827,7 +804,7 @@
 
             // ---------- 2. 狀態管理 ----------
             let currentDept = 'procurement';
-            let currentUnitPrice = 55;
+            const UNIT_PRICE = 75;
             let currentSolFilter = 'ALL';
             let painAllExpanded = false;
             const checkedConds = new Set();
@@ -873,26 +850,16 @@
             // ---------- 4. 滴雞精成本更新與圓餅圖（圖表函式庫與內建向量圖備援） ----------
             function updateRiskCostUI() {
                 try {
-                    const totalVal = TOTAL_STOCK * currentUnitPrice;
+                    const totalVal = TOTAL_STOCK * UNIT_PRICE;
                     const elTotal = document.getElementById('riskTotalValue');
                     if (elTotal) elTotal.textContent = formatNTD(totalVal);
 
                     const elShiquan = document.getElementById('costShiquan');
                     const elOriginal = document.getElementById('costOriginal');
                     const elCollagen = document.getElementById('costCollagen');
-                    if (elShiquan) elShiquan.textContent = formatNTD(3840 * currentUnitPrice);
-                    if (elOriginal) elOriginal.textContent = formatNTD(3184 * currentUnitPrice);
-                    if (elCollagen) elCollagen.textContent = formatNTD(3127 * currentUnitPrice);
-
-                    const buttons = document.querySelectorAll('.price-btn');
-                    buttons.forEach(function (btn) {
-                        const p = Number(btn.getAttribute('data-price'));
-                        if (p === currentUnitPrice) {
-                            btn.className = 'price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-red-600 shadow-sm transition cursor-pointer';
-                        } else {
-                            btn.className = 'price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer';
-                        }
-                    });
+                    if (elShiquan) elShiquan.textContent = formatNTD(3840 * UNIT_PRICE);
+                    if (elOriginal) elOriginal.textContent = formatNTD(3184 * UNIT_PRICE);
+                    if (elCollagen) elCollagen.textContent = formatNTD(3127 * UNIT_PRICE);
                 } catch (e) {
                     console.error('更新風險成本失敗：', e);
                 }
@@ -1229,7 +1196,7 @@
                     showToast('會計部內容待建構，暫無摘要可複製');
                     return;
                 }
-                const estTotal = formatNTD(TOTAL_STOCK * currentUnitPrice);
+                const estTotal = formatNTD(TOTAL_STOCK * UNIT_PRICE);
                 const decisionLines = DECISIONS.map(function (d, i) {
                     return (i + 1) + '. ' + d.title + '：[' + d.status + ']';
                 }).join('\n');
@@ -1242,7 +1209,7 @@
                     '',
                     '▸ 緊急紅燈（滴雞精總倉積壓）：',
                     '合計約 10,151 包（十全 3,840／原味 3,184／膠原 3,127）',
-                    '以每包 $' + currentUnitPrice + ' 推估積壓：' + estTotal,
+                    '以固定成本每包 $' + UNIT_PRICE + ' 計算積壓：' + estTotal,
                     '效期至 2028/04/05（1/3 即期紅線：2027/10/05），建議儘速強制配發門市／電商並組合促銷去化十全。',
                     '',
                     '▸ 預估自動化效益：',
@@ -1316,14 +1283,6 @@
                     tab.addEventListener('click', function () {
                         const key = tab.getAttribute('data-dept-tab');
                         if (key) switchDepartment(key);
-                    });
-                });
-
-                // 單價切換按鈕
-                document.querySelectorAll('.price-btn').forEach(function (btn) {
-                    btn.addEventListener('click', function () {
-                        currentUnitPrice = Number(btn.getAttribute('data-price')) || 55;
-                        updateRiskCostUI();
                     });
                 });
 
