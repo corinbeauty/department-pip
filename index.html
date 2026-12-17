@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>手舞足道｜部門改善計畫書｜管理層呈報專版</title>
+    <!-- 載入樣式框架 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入視覺化圖表函式庫（若環境阻擋外部來源，內建向量圖自動接手繪製） -->
+    <script src="https://d3js.org/d3.v7.min.js" defer></script>
+    <!-- 載入字體與繁體中文黑體備援 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&family=Yuji+Syuku&display=swap" rel="stylesheet">
+
+    <style>
+        /* 基礎字型與順滑捲動設定 */
+        html {
+            scroll-behavior: smooth;
+            font-family: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        body {
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        /* 品牌標誌書法字與襯線字樣式 */
+        .font-brand-brush {
+            font-family: 'Yuji Syuku', 'DFKai-SB', 'BiauKai', 'Kaiti TC', 'Noto Serif TC', serif;
+        }
+        .font-brand-serif {
+            font-family: Georgia, 'Times New Roman', 'Noto Serif TC', serif;
+        }
+        /* 管理層卡片陰影與微立體質感 */
+        .exec-card {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+        }
+        .hero-bg {
+            background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.22), transparent 45%),
+                        radial-gradient(circle at 10% 80%, rgba(239, 68, 68, 0.14), transparent 40%),
+                        linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+        }
+        /* 折疊面板箭頭動畫 */
+        .accordion-arrow {
+            transition: transform 0.2s ease;
+        }
+        .accordion-open .accordion-arrow {
+            transform: rotate(180deg);
+        }
+        /* 訊息提示動畫 */
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translate(-50%, 16px); }
+            to { opacity: 1; transform: translate(-50%, 0); }
+        }
+        .toast-show {
+            animation: slideUpFade 0.25s ease forwards;
+        }
+        /* 隱藏捲動條（橫向標籤列） */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* 列印與匯出最佳化樣式 */
+        @media print {
+            html, body {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                font-size: 11px !important;
+            }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            .print-grid-2 {
+                display: grid !important;
+                grid-template-columns: 1fr 1fr !important;
+                gap: 12px !important;
+            }
+            .print-expand {
+                display: block !important;
+                max-height: none !important;
+            }
+            .exec-card {
+                box-shadow: none !important;
+                border: 1px solid #cbd5e1 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .hero-bg {
+                background: #0f172a !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .print-color {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            section {
+                break-inside: avoid-page;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 12mm;
+            }
+        }
+        .print-only { display: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen">
+
+    <!-- ==================== 手舞足道品牌標誌向量定義（共用圖層） ==================== -->
+    <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden;">
+        <defs>
+            <symbol id="swzd-emblem" viewBox="0 0 200 200">
+                <!-- 五趾圓點（由左小趾遞增至右大趾） -->
+                <ellipse cx="69" cy="19" rx="4.2" ry="3.7" transform="rotate(-22 69 19)"/>
+                <ellipse cx="84" cy="14" rx="5.7" ry="4.8" transform="rotate(-8 84 14)"/>
+                <ellipse cx="101" cy="13" rx="6.9" ry="5.5" transform="rotate(8 101 13)"/>
+                <ellipse cx="117" cy="17" rx="7.1" ry="5.6" transform="rotate(22 117 17)"/>
+                <ellipse cx="128.5" cy="26" rx="8.8" ry="6.3" transform="rotate(28 128.5 26)"/>
+                <!-- 左側足印輪廓 -->
+                <path d="M 86 25 C 54 27, 25 49, 13 81 C 4 106, 10 139, 32 163 C 51 183, 79 193, 107 190 C 85 174, 65 152, 60 128 C 56 107, 61 92, 74 80 C 87 68, 106 59, 117 44 C 123 36, 120 26, 106 23 C 98 22, 91 24, 86 25 Z"/>
+                <!-- 右側手舞弧形輪廓 -->
+                <path d="M 146 25 C 151 26, 177 48, 186 72 C 194 98, 192 128, 176 150 C 160 170, 133 176, 108 167 C 91 161, 79 147, 76 130 C 74 119, 77 111, 82 113 C 87 115, 92 129, 106 138 C 120 146, 138 143, 150 130 C 160 119, 162 100, 154 93 C 148 89, 142 98, 135 107 C 126 118, 111 120, 103 110 C 97 102, 99 88, 110 79 C 123 69, 135 56, 139 38 C 140 31, 140 24, 146 25 Z"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ==================== 頂部固定導覽列 ==================== -->
+    <header class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+            <!-- 左側識別 -->
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-sm flex items-center justify-center shrink-0 p-1">
+                    <svg class="w-full h-full text-slate-900" fill="currentColor" aria-label="手舞足道標誌">
+                        <use href="#swzd-emblem"></use>
+                    </svg>
+                </div>
+                <div class="truncate">
+                    <div class="text-sm font-bold text-slate-900 truncate">手舞足道｜部門改善計畫書</div>
+                    <div class="text-[11px] text-slate-500 hidden sm:block">管理層決策呈報專版｜2026-12-17</div>
+                </div>
+            </div>
+
+            <!-- 中間快速導覽（桌機，僅於採購部分頁顯示） -->
+            <nav id="procurementQuickNav" class="hidden lg:flex items-center gap-1 text-xs font-medium text-slate-600">
+                <a href="#risk" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">緊急庫存</a>
+                <a href="#arch" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">架構對照</a>
+                <a href="#painpoints" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">痛點診斷</a>
+                <a href="#solutions" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">優化方案</a>
+                <a href="#headcount" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">3人改1人</a>
+                <a href="#decision" class="px-2.5 py-1.5 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">拍板行動</a>
+            </nav>
+
+            <!-- 右側功能按鈕 -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" id="btnCopyTop" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-teal-600 hover:bg-teal-700 text-white transition shadow-sm cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    <span class="hidden sm:inline">複製 LINE 摘要</span>
+                    <span class="sm:hidden">複製</span>
+                </button>
+                <button type="button" id="btnPrint" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white transition shadow-sm cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                    <span>列印 / 匯出</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 部門分頁式選單列（方便後續擴充其他部門） -->
+        <div class="border-t border-slate-100 bg-slate-50/80">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3 overflow-x-auto no-scrollbar">
+                <div role="tablist" aria-label="部門切換選單" class="flex items-center gap-1 py-2 shrink-0">
+                    <button type="button" role="tab" aria-selected="true" data-dept-tab="procurement"
+                        class="dept-tab inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition cursor-pointer">
+                        <span>採購部</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-teal-500/20 text-teal-300 text-[10px] font-semibold">本次呈報</span>
+                    </button>
+                    <button type="button" role="tab" aria-selected="false" data-dept-tab="accounting"
+                        class="dept-tab inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-transparent text-slate-600 hover:bg-white hover:text-slate-900 transition cursor-pointer">
+                        <span>會計部</span>
+                        <span class="px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-500 text-[10px] font-semibold">待建構</span>
+                    </button>
+                </div>
+                <span class="hidden sm:inline text-[11px] text-slate-400 shrink-0">後續將陸續新增其他部門改善計畫</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 主內容容器 ==================== -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8 space-y-8 sm:space-y-10">
+
+        <!-- ==================== 分頁一：採購部 ==================== -->
+        <div id="dept-procurement" class="dept-panel space-y-8 sm:space-y-10">
+
+        <!-- ==================== 1. 封面與結論先行 ==================== -->
+        <section class="space-y-5">
+            <div class="hero-bg print-color rounded-3xl p-6 sm:p-10 text-white shadow-lg relative overflow-hidden">
+                <div class="relative z-10 flex flex-col lg:flex-row lg:items-start lg:justify-between gap-6">
+                    <div class="max-w-4xl space-y-5 flex-1">
+                        <!-- 報告標籤 -->
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-medium">
+                            <span class="px-3 py-1 rounded-full bg-teal-500/20 text-teal-300 border border-teal-400/30">部門改善計畫書・採購部</span>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/10">訪談日期：2026-12-17</span>
+                            <span class="px-3 py-1 rounded-full bg-white/10 text-slate-200 border border-white/10">來源：2 小時 37 分鐘深度訪談 ＋ 評估彙整</span>
+                        </div>
+
+                        <!-- 主標題 -->
+                        <div class="space-y-2">
+                            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+                                採購部流程優化與「3 人改 1 人」可行性評估
+                            </h1>
+                            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                                釐清目前 22 家門市採購端的真實瓶頸，提出分階段自動化路線圖與風險處置建議，協助總部降低重複人力耗損並控管庫存資金風險。
+                            </p>
+                        </div>
+
+                        <!-- 結論先行摘要盒 -->
+                        <div class="rounded-2xl bg-white/95 text-slate-900 p-4 sm:p-5 border-l-4 border-red-600 shadow-md space-y-2">
+                            <div class="flex items-center gap-2 text-xs font-bold text-red-600 tracking-wider">
+                                <span class="w-2 h-2 rounded-full bg-red-600 inline-block"></span>
+                                結論先行
+                            </div>
+                            <p class="text-sm sm:text-base font-semibold leading-relaxed text-slate-800">
+                                <strong class="text-red-600">短期（系統上線前）無法直接將 3 人裁成 1 人</strong>；目前名義 3 人實為「1 名 6 年老手扛判斷與覆核 ＋ 2 名新人做低判斷瑣事」。待下單防呆、自動派單、月結報表與財務拋轉上線，並連續通過 <strong class="text-red-600">2～3 次月結與 1 次連假／年節尖峰驗證</strong>後，中長期目標結構為：
+                            </p>
+                            <div class="inline-flex flex-wrap items-center gap-2 pt-1 text-xs sm:text-sm font-bold">
+                                <span class="px-3 py-1 rounded-lg bg-slate-900 text-white">1 位採購主責（判斷與廠商關係）</span>
+                                <span class="text-slate-400">＋</span>
+                                <span class="px-3 py-1 rounded-lg bg-teal-600 text-white">系統自動處理重複作業</span>
+                                <span class="text-slate-400">＋</span>
+                                <span class="px-3 py-1 rounded-lg bg-red-600 text-white">1 位跨部門兼任備援（防單點斷鏈）</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 手舞足道完整品牌標誌卡 -->
+                    <div class="print-color shrink-0 self-start lg:self-center bg-white rounded-2xl px-4 py-3 sm:px-6 sm:py-5 shadow-lg border border-white/80 flex flex-row lg:flex-col items-center gap-3.5 lg:gap-1.5 text-slate-900">
+                        <svg class="w-12 h-12 sm:w-20 sm:h-20 lg:w-24 lg:h-24 text-black shrink-0" fill="currentColor" aria-label="手舞足道企業標誌">
+                            <use href="#swzd-emblem"></use>
+                        </svg>
+                        <div class="flex flex-col items-start lg:items-center">
+                            <div class="font-brand-brush text-2xl sm:text-3xl leading-none tracking-[0.12em] text-black">手舞足道</div>
+                            <div class="font-brand-serif text-[10px] sm:text-[11px] font-semibold tracking-[0.22em] text-slate-800 mt-1">SHOUWUZUDAO</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 張關鍵指標卡 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="exec-card rounded-2xl p-5">
+                    <div class="text-xs font-semibold text-slate-500">管理規模</div>
+                    <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-slate-900">22 店</div>
+                    <p class="mt-1 text-xs text-slate-600">約 <strong class="text-red-600">150 家</strong>建檔廠商｜每月約 <strong class="text-red-600">50 家</strong>北中南常態往來</p>
+                </div>
+                <div class="exec-card rounded-2xl p-5">
+                    <div class="text-xs font-semibold text-slate-500">每日可釋放重複工時</div>
+                    <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-teal-600">2～3 小時</div>
+                    <p class="mt-1 text-xs text-slate-600">以系統<strong class="text-red-600">一鍵彙總派單</strong>取代逐群複製貼上與填廠商表單</p>
+                </div>
+                <div class="exec-card rounded-2xl p-5">
+                    <div class="text-xs font-semibold text-slate-500">月初結帳人工壓縮</div>
+                    <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-teal-600">1～2 天</div>
+                    <p class="mt-1 text-xs text-slate-600">消滅 <strong class="text-red-600">22 份股東 Excel</strong> 與高格重複登打（每 2 月 1 次錯帳）</p>
+                </div>
+                <div class="exec-card rounded-2xl p-5 border-red-200 bg-red-50/40">
+                    <div class="text-xs font-semibold text-red-600 flex items-center gap-1.5">
+                        <span class="w-2 h-2 rounded-full bg-red-600"></span>
+                        緊急紅燈・總倉積壓估計
+                    </div>
+                    <div class="mt-2 text-2xl sm:text-3xl font-extrabold text-red-600" id="heroRiskAmount">~50.8–60.9 萬</div>
+                    <p class="mt-1 text-xs text-slate-600">總倉約 <strong class="text-red-600">10,151 包滴雞精</strong>｜效期至 <strong class="text-red-600">2028/04/05</strong>（剩約 15.6 月）</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 2. 緊急紅燈與即刻釐清事項 ==================== -->
+        <section id="risk" class="scroll-mt-32 space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-2">
+                <div>
+                    <span class="text-xs font-bold text-red-600 tracking-wider">重點警報</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">緊急紅燈與即刻釐清事項</h2>
+                </div>
+                <span class="text-xs text-slate-500">建議優先呈報管理層啟動去化與流程控管</span>
+            </div>
+
+            <!-- 滴雞精主警報卡 -->
+            <div class="exec-card rounded-3xl p-5 sm:p-7 border-l-4 border-red-600">
+                <div class="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">高風險・資金積壓</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">效期倒數控管</span>
+                        </div>
+                        <h3 class="text-lg sm:text-xl font-bold text-slate-900 mt-2">滴雞精 總倉積壓與效期倒數</h3>
+                    </div>
+
+                    <!-- 單價互動試算器 -->
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3 flex flex-col sm:items-end gap-2">
+                        <div class="text-[11px] font-semibold text-slate-500">估算單位成本（不含額外包材）</div>
+                        <div class="flex items-center gap-1.5 no-print" id="priceBtnGroup">
+                            <button type="button" data-price="50" class="price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">$50 / 包</button>
+                            <button type="button" data-price="55" class="price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-red-600 shadow-sm transition cursor-pointer">$55 / 包</button>
+                            <button type="button" data-price="60" class="price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer">$60 / 包</button>
+                        </div>
+                        <div class="text-right">
+                            <span class="text-xs text-slate-500">推估積壓金額：</span>
+                            <span class="text-xl font-extrabold text-red-600" id="riskTotalValue">NT$ 558,305</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 內容雙欄：圖表 + 效期與行動建議 -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-5 items-center">
+                    <!-- 左：口味分佈甜甜圈圖 -->
+                    <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-center gap-5">
+                        <div id="stockDonutContainer" class="w-44 h-44 shrink-0 flex items-center justify-center"></div>
+                        <div class="space-y-2.5 w-full text-xs">
+                            <div class="flex items-center justify-between p-2 rounded-xl bg-red-50 border border-red-100">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-red-600"></span>
+                                    <span class="font-bold text-slate-900">十全（滯銷重點）</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-red-600">3,840 包</div>
+                                    <div class="text-[11px] text-slate-500" id="costShiquan">NT$ 211,200</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-teal-600"></span>
+                                    <span class="font-bold text-slate-800">原味</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-slate-900">3,184 包</div>
+                                    <div class="text-[11px] text-slate-500" id="costOriginal">NT$ 175,120</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-100">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-3 h-3 rounded-full bg-slate-700"></span>
+                                    <span class="font-bold text-slate-800">膠原</span>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-slate-900">3,127 包</div>
+                                    <div class="text-[11px] text-slate-500" id="costCollagen">NT$ 171,985</div>
+                                </div>
+                            </div>
+                            <div class="pt-1 flex justify-between text-[11px] text-slate-500 px-1">
+                                <span>總倉合計</span>
+                                <span class="font-bold text-slate-900">10,151 包（100%）</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 右：效期進度條與管理層行動 -->
+                    <div class="lg:col-span-7 space-y-5">
+                        <!-- 效期倒數視覺條 -->
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4 space-y-3">
+                            <div class="flex items-center justify-between text-xs font-bold">
+                                <span class="text-slate-700">18 個月效期倒數警示軸</span>
+                                <span class="text-red-600">剩餘總效期約 15.6 個月（475 天）</span>
+                            </div>
+                            <div class="relative h-4 rounded-full bg-slate-200 overflow-hidden flex print-color">
+                                <div class="h-full bg-teal-500" style="width: 61.5%;" title="黃金正常銷售期"></div>
+                                <div class="h-full bg-amber-400" style="width: 38.5%;" title="剩 1/3 效期，即期促銷紅線區"></div>
+                                <div class="w-1 h-full bg-red-600 absolute left-[61.5%] top-0"></div>
+                            </div>
+                            <div class="grid grid-cols-3 text-[11px] gap-2">
+                                <div>
+                                    <div class="font-bold text-slate-800">2026/12/17</div>
+                                    <div class="text-slate-500">目前基準日</div>
+                                </div>
+                                <div class="text-center">
+                                    <div class="font-bold text-red-600">2027/10/05</div>
+                                    <div class="text-red-600">1/3 即期紅線（剩約 9.6 月）</div>
+                                </div>
+                                <div class="text-right">
+                                    <div class="font-bold text-slate-900">2028/04/05</div>
+                                    <div class="text-slate-500">批次到期日</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 處置行動建議 -->
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed list-disc pl-5">
+                            <li>建議管理層立即核定<strong class="text-red-600">依銷售數據強制配發至各門市與電商</strong>，總倉僅保留最低安全周轉量，避免持續囤倉無銷售效益。</li>
+                            <li>由行銷部搭配<strong class="text-red-600">買贈／組合促銷（如搭配高周轉滾珠瓶等品項）</strong>優先出清銷售最慢口味（<strong class="text-red-600">十全</strong>），避免放到過期報廢。</li>
+                            <li>日後引進<strong class="text-red-600">高最低訂購量（MOQ，如單口味 4,000 包）</strong>短效期食品前，須檢附<strong class="text-red-600">銷售預估與去化計畫</strong>給管理層簽核。</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 兩個已釐清的輔助事件 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="exec-card rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">事件已釐清・解法明確</span>
+                        <span class="text-[11px] text-slate-400">票券異常</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">大直店票券無法核銷原因</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        早期測試券 1～20 已封存、現行使用 21～30；舊 21 家店曾匯入舊券不受影響，大直店新開只匯入 21～30。只需<strong class="text-red-600">補導 1～20 歷史券種後再封存</strong>即可解決，並應列為「新店開業必檢項」。
+                    </p>
+                </div>
+                <div class="exec-card rounded-2xl p-5 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-800">權責已釐清・非採購錯誤</span>
+                        <span class="text-[11px] text-slate-400">盤點誤差</span>
+                    </div>
+                    <h4 class="font-bold text-slate-900 text-sm sm:text-base">複盤報表數字誤差來源</h4>
+                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                        採購僅填報月底盤點數字，實盤時段若碰上 1～5 號進貨，須由<strong class="text-red-600">特助端同步拉取 1 號至盤點日的進貨數</strong>。未來系統整合後自動銜接區間進銷，免除兩端等待。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. 現況與目標架構對照 ==================== -->
+        <section id="arch" class="scroll-mt-32 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 tracking-wider">系統與作業流程</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">現況與目標架構對照</h2>
+                </div>
+                <!-- 互動切換標籤（列印時隱藏，改雙欄同時呈現） -->
+                <div class="no-print inline-flex p-1 rounded-xl bg-slate-200/80 border border-slate-300/60">
+                    <button type="button" id="tabCurrent" class="arch-tab px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition cursor-pointer">現況：4 套系統割裂</button>
+                    <button type="button" id="tabTarget" class="arch-tab px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer">目標：單一整合平台</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 gap-5 print-grid-2">
+                <!-- 現況架構 -->
+                <div id="panelCurrent" class="exec-card rounded-3xl p-5 sm:p-6 border-t-4 border-red-500 space-y-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">現況痛點：採購成為「人工轉運站」</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-red-100 text-red-700">假性人力充足（3 人）</span>
+                    </div>
+
+                    <!-- 流程圖 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch text-xs">
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5">
+                            <div class="font-bold text-slate-900">1. 22 家門市／總監</div>
+                            <p class="text-slate-600 leading-relaxed">週四／週一下單，無整單滿箱防呆，總監易漏審；特殊單位如 <strong class="text-red-600">Kelvin</strong> 須手動開關限制。</p>
+                        </div>
+                        <div class="rounded-2xl bg-red-50 border border-red-200 p-3.5 space-y-1.5">
+                            <div class="font-bold text-red-700">2. 採購 3 人（高度集中老手）</div>
+                            <p class="text-slate-700 leading-relaxed"><strong class="text-red-600">1 名 6 年老手</strong>扛判斷與覆核；2 名新人（1 月／4 月）僅處理低判斷瑣事並增加覆核成本。</p>
+                        </div>
+                        <div class="rounded-2xl bg-amber-50 border border-amber-200 p-3.5 space-y-1.5">
+                            <div class="font-bold text-amber-900">3. 4 套獨立系統割裂</div>
+                            <div class="flex flex-wrap gap-1 pt-0.5">
+                                <span class="px-2 py-0.5 rounded bg-white border border-amber-200 text-[11px] font-semibold">進銷存</span>
+                                <span class="px-2 py-0.5 rounded bg-white border border-amber-200 text-[11px] font-semibold">票券系統</span>
+                                <span class="px-2 py-0.5 rounded bg-white border border-amber-200 text-[11px] font-semibold">辰運 POS</span>
+                                <span class="px-2 py-0.5 rounded bg-white border border-amber-200 text-[11px] font-semibold">高格財務</span>
+                            </div>
+                            <p class="text-slate-600 leading-relaxed">已更換 3 套系統，歷史備註與特例分散靠人腦記憶。</p>
+                        </div>
+                        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-3.5 space-y-1.5">
+                            <div class="font-bold text-slate-900">4. 人工重複產出</div>
+                            <p class="text-slate-600 leading-relaxed">逐群貼 <strong class="text-red-600">約 50 家 LINE 群組</strong>、手拆代工成本、做 22 份股東 Excel，月底再重 Key 高格與紙本覆核。</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-red-50/70 border border-red-200 px-4 py-3 text-xs text-slate-700">
+                        <strong class="text-red-600">核心瓶頸：</strong>真正的問題不是「買東西的人不夠」，而是<strong class="text-red-600">規則在人腦不在系統、同一筆資料重複做三遍、截止與權責邊界模糊</strong>。
+                    </div>
+                </div>
+
+                <!-- 目標架構 -->
+                <div id="panelTarget" class="hidden print-only exec-card rounded-3xl p-5 sm:p-6 border-t-4 border-teal-500 space-y-5">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-lg font-extrabold text-slate-900">目標架構：內部一體化平台與自動派單</h3>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800">1 主責 ＋ 自動化 ＋ 1 兼任備援</span>
+                    </div>
+
+                    <!-- 流程圖 -->
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-stretch text-xs">
+                        <div class="rounded-2xl bg-teal-50/70 border border-teal-200 p-3.5 space-y-1.5">
+                            <div class="font-bold text-teal-900">1. 前端規則即時防呆</div>
+                            <p class="text-slate-700 leading-relaxed">混搭滿箱與最低量未符禁送單；<strong class="text-red-600">Kelvin／電商白名單</strong>直通；逾時自動排入下週並設連假公告板。</p>
+                        </div>
+                        <div class="rounded-2xl bg-teal-50/70 border border-teal-200 p-3.5 space-y-1.5">
+                            <div class="font-bold text-teal-900">2. 採購只審紅字異常</div>
+                            <p class="text-slate-700 leading-relaxed">數量暴增或偏離均值自動標紅；採購擁<strong class="text-red-600">最終修改權</strong>，留紀錄不退回重跑，確認後一鍵派單。</p>
+                        </div>
+                        <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 space-y-1.5">
+                            <div class="font-bold text-sky-900">3. 一鍵彙總自動派單</div>
+                            <p class="text-slate-700 leading-relaxed">不強迫廠商登入新系統；自動彙整 22 店成 1 份，透過 <strong class="text-red-600">Email／官方 LINE／PDF</strong> 發送並留存軌跡。</p>
+                        </div>
+                        <div class="rounded-2xl bg-slate-900 text-white p-3.5 space-y-1.5 print-color">
+                            <div class="font-bold text-teal-300">4. 同源三表與財務拋轉</div>
+                            <p class="text-slate-200 leading-relaxed">BOM 自動拆多段成本；權限分級產出<strong class="text-teal-300">價差／門店／股東表</strong>並拋轉高格財務系統，消滅 Excel。</p>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl bg-teal-50 border border-teal-200 px-4 py-3 text-xs text-slate-700">
+                        <strong class="text-red-600">轉型價值：</strong>將資深採購從低價值「複製貼上與 Excel」徹底釋放，全職投入<strong class="text-red-600">主動比價、A／B 備援廠商開發、開辦品標準化與談判</strong>。
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. 11 大痛點與根本原因 ==================== -->
+        <section id="painpoints" class="scroll-mt-32 space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold text-slate-500 tracking-wider">根本原因剖析</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">11 大流程痛點診斷全覽</h2>
+                </div>
+                <button type="button" id="btnToggleAllPain" class="no-print px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 transition cursor-pointer">
+                    全部展開 / 收合
+                </button>
+            </div>
+
+            <!-- 11 痛點折疊容器（動態產生） -->
+            <div id="painPointGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+            <!-- 6 大根本原因歸納 -->
+            <div class="exec-card rounded-2xl p-5 bg-slate-900 text-white print-color space-y-3">
+                <h3 class="text-sm font-bold text-teal-300">歸納：造成效率卡死的 6 大根本原因</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs text-slate-200">
+                    <div class="p-3 rounded-xl bg-white/10"><strong class="text-white">1. 規則在人腦不在系統：</strong>最低出貨、滿箱、替代品、效期與安全庫存全靠老手記憶。</div>
+                    <div class="p-3 rounded-xl bg-white/10"><strong class="text-white">2. 系統彼此不串連：</strong>進銷存、票券、辰運 POS、高格財務各走各的，採購變人工介面。</div>
+                    <div class="p-3 rounded-xl bg-white/10"><strong class="text-white">3. 同一資料重複輸入：</strong>下單、派單、請款、財務、股東表反覆複製與換算。</div>
+                    <div class="p-3 rounded-xl bg-white/10"><strong class="text-white">4. 權責與截止線不清：</strong>門市、總監、行銷的晚交與特例成本，最後全由採購吸收。</div>
+                    <div class="p-3 rounded-xl bg-white/10"><strong class="text-white">5. 主數據不完整：</strong>商品、開辦品規格、照片、成本組成與歷史價格缺乏單一來源。</div>
+                    <div class="p-3 rounded-xl bg-white/10"><strong class="text-white">6. 例外沒有分級：</strong>正常單與異常單混在一起，無法只審紅字例外。</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 5. 10 項優化方案（P0-P2 篩選） ==================== -->
+        <section id="solutions" class="scroll-mt-32 space-y-4">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 tracking-wider">優化執行藍圖</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">10 項系統與流程優化方案</h2>
+                </div>
+                <!-- 優先級篩選器 -->
+                <div class="no-print flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1" id="solFilterGroup">
+                    <button type="button" data-filter="ALL" class="sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition cursor-pointer shrink-0">全部（10）</button>
+                    <button type="button" data-filter="P0" class="sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-white text-red-600 border border-red-200 hover:bg-red-50 transition cursor-pointer shrink-0">P0 立即省時（3）</button>
+                    <button type="button" data-filter="P1" class="sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-white text-amber-700 border border-amber-200 hover:bg-amber-50 transition cursor-pointer shrink-0">P1 月結自動化（3）</button>
+                    <button type="button" data-filter="P2" class="sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-white text-teal-700 border border-teal-200 hover:bg-teal-50 transition cursor-pointer shrink-0">P2 票券・辰運・新品（4）</button>
+                </div>
+            </div>
+
+            <!-- 方案卡片清單（動態產生） -->
+            <div id="solutionsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </section>
+
+        <!-- ==================== 6. 「3 人改 1 人」可行性評估 ==================== -->
+        <section id="headcount" class="scroll-mt-32 space-y-6">
+            <div>
+                <span class="text-xs font-bold text-red-600 tracking-wider">人力編制轉型</span>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">「3 人改 1 人」可行性評估與工時釋放</h2>
+            </div>
+
+            <!-- 工時釋放對比圖表 -->
+            <div class="exec-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">自動化前後：每週常態工時結構預估（小時／週）</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">註：依據訪談提及工時結構換算之近似估算，實際效益將於平行運行期量測驗證</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs font-semibold">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-400"></span>現況（3 人耗時）</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-teal-600"></span>自動化後（1 人目標）</span>
+                    </div>
+                </div>
+
+                <div id="hoursBarContainer" class="w-full overflow-x-auto"></div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-2 border-t border-slate-100">
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900">派單與群組貼單</div>
+                        <div class="text-slate-600 mt-0.5">每日 2～3 小時 → <strong class="text-red-600">接近 0</strong>（自動彙總寄出）</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-slate-900">月底 Excel 與高格登打</div>
+                        <div class="text-slate-600 mt-0.5">月初 1～2 天 → <strong class="text-red-600">2～4 小時／月</strong>（覆核差額）</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-teal-50/80 border border-teal-200/80">
+                        <div class="font-bold text-teal-900">工時釋放後轉投價值</div>
+                        <div class="text-teal-800 mt-0.5">主責全心聚焦 <strong class="text-red-600">主動比價、A/B 廠商備援、開辦品規劃與異常談判</strong></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 雙欄對照：系統取代與人類判斷 -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                <div class="exec-card rounded-2xl p-5 space-y-3 border-t-4 border-teal-500">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">交給系統取代的 8 項重複工作</h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">滿箱與最低量檢核</strong><div class="text-slate-600">前端即時擋下</div></div>
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">22 店彙總派單</strong><div class="text-slate-600">一鍵產出／自動寄送</div></div>
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">代工請款換算</strong><div class="text-slate-600">BOM 子表自動拆分</div></div>
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">財務／股東／門店表</strong><div class="text-slate-600">同源一鍵產出／拋轉</div></div>
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">票券配號與額度計算</strong><div class="text-slate-600">系統登記自動算</div></div>
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">辰運 POS 價格切換</strong><div class="text-slate-600">預排程生效與預覽</div></div>
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">效期與安全庫存提醒</strong><div class="text-slate-600">自動預警建議配發</div></div>
+                        <div class="p-2.5 rounded-xl bg-teal-50/60 border border-teal-100"><strong class="text-teal-900">新人基礎教學</strong><div class="text-slate-600">SOP＋AI 短影音引導</div></div>
+                    </div>
+                </div>
+
+                <div class="exec-card rounded-2xl p-5 space-y-3 border-t-4 border-slate-900">
+                    <h3 class="text-sm sm:text-base font-bold text-slate-900">必須由「採購主責」判斷的 5 項核心價值</h3>
+                    <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <li class="flex gap-2.5 items-start"><span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">1</span><span><strong class="text-slate-900">廠商談判與缺貨切換：</strong>管理 A／B 備援廠、交期與品質異常處理。</span></li>
+                        <li class="flex gap-2.5 items-start"><span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">2</span><span><strong class="text-slate-900">新品／開辦品規格與比價：</strong>把關尺寸、保固與採購總成本（含運費與穩定度）。</span></li>
+                        <li class="flex gap-2.5 items-start"><span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">3</span><span><strong class="text-slate-900">價格異動與定價建議：</strong>針對原物料漲跌提出門店價與毛利調整建議。</span></li>
+                        <li class="flex gap-2.5 items-start"><span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">4</span><span><strong class="text-slate-900">跨部門特例與緊急單判斷：</strong>區分合理急件與未依規則的濫開後門。</span></li>
+                        <li class="flex gap-2.5 items-start"><span class="w-5 h-5 rounded-full bg-slate-900 text-white text-[11px] font-bold flex items-center justify-center shrink-0 mt-0.5">5</span><span><strong class="text-slate-900">月結跨月爭議處理：</strong>異常差額協商，確保供應商關係與財務帳期清晰。</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 6 大縮編可行條件（互動檢核進度條） -->
+            <div class="exec-card rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-base font-bold text-slate-900">實施「3 人改 1 人」缺一不可的 6 大前提條件</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">可於專案推進期間逐項勾選，追蹤是否具備縮編條件</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xs font-semibold text-slate-500">條件達成進度</div>
+                        <div class="text-lg font-extrabold text-teal-600" id="condProgressText">0 / 6</div>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div id="condProgressBar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
+                </div>
+                <div id="condList" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm"></div>
+            </div>
+
+            <!-- 3 階段人力轉換藍圖 + 不建議事項 -->
+            <div class="space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="exec-card rounded-2xl p-5 space-y-2 border-t-4 border-slate-500">
+                        <div class="flex justify-between items-center text-[11px] font-bold">
+                            <span class="text-slate-500">第一階段｜系統建置期</span>
+                            <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700">維持 3 人</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900">資料清理與建檔衝刺</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">2 位新人轉做<strong class="text-red-600">商品主數據清理、廠商條件核對與系統測試</strong>，這是自動化成功的前提，讓老手專注把控架構。</p>
+                    </div>
+                    <div class="exec-card rounded-2xl p-5 space-y-2 border-t-4 border-amber-500">
+                        <div class="flex justify-between items-center text-[11px] font-bold">
+                            <span class="text-amber-700">第二階段｜平行運行期</span>
+                            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800">至少 1 個月</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900">新舊並行與工時實測</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">主責只處理紅字異常，新人負責覆核與備援演練；<strong class="text-red-600">實際量測下單、派單與月結工時</strong>是否確實下降。</p>
+                    </div>
+                    <div class="exec-card rounded-2xl p-5 space-y-2 border-t-4 border-teal-600">
+                        <div class="flex justify-between items-center text-[11px] font-bold">
+                            <span class="text-teal-700">第三階段｜驗證達標期</span>
+                            <span class="px-2 py-0.5 rounded bg-teal-100 text-teal-800">1 主責＋兼任備援</span>
+                        </div>
+                        <h4 class="font-bold text-slate-900">人力轉調與常態精簡</h4>
+                        <p class="text-xs text-slate-600 leading-relaxed">通過<strong class="text-red-600"> 2～3 次月結與 1 次連假／年節尖峰</strong>後，其餘人力可轉調支援倉管／財務／門市行政，保留 1 位兼任備援。</p>
+                    </div>
+                </div>
+
+                <!-- 明確不建議警告 -->
+                <div class="rounded-2xl bg-red-50 border border-red-200 p-4 flex items-start gap-3 text-xs sm:text-sm text-red-900">
+                    <span class="px-2 py-0.5 rounded bg-red-600 text-white font-bold text-[11px] shrink-0 mt-0.5">不建議</span>
+                    <div><strong class="text-red-600">切勿在系統未上線前先裁減人力</strong>，也不建議讓採購主責同時扛「系統建置＋日常採購＋新人教學」，否則極易引發過勞離職與供應鏈斷鏈風險。</div>
+                </div>
+
+                <!-- 6 大驗收指標 -->
+                <div class="exec-card rounded-2xl p-5 space-y-3">
+                    <h3 class="text-sm font-bold text-slate-900">編制調整前必須通過的 6 大驗收指標</h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-center text-xs">
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">每週下單工時<br><span class="text-[11px] font-normal text-slate-500">人工觸碰率・退單率</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">派單完成時間<br><span class="text-[11px] font-normal text-slate-500">與廠商確認率</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">月結完成天數<br><span class="text-[11px] font-normal text-slate-500">錯帳與退件次數</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">缺貨／緊急單<br><span class="text-[11px] font-normal text-slate-500">門市逾時下單次數</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">效期預警處理<br><span class="text-[11px] font-normal text-slate-500">呆滯庫存金額</span></div>
+                        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-semibold text-slate-800">加班與備援<br><span class="text-[11px] font-normal text-slate-500">請假接手成功率</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 7. 管理層拍板與下一步 5 步驟 ==================== -->
+        <section id="decision" class="scroll-mt-32 space-y-6">
+            <div class="flex flex-wrap items-end justify-between gap-3">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 tracking-wider">拍板與後續行動</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-0.5">管理層拍板事項與下一步推進</h2>
+                </div>
+                <button type="button" id="btnCopyBottom" class="no-print inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition cursor-pointer">
+                    一鍵複製 LINE 決策摘要
+                </button>
+            </div>
+
+            <!-- 3 張待拍板政策互動卡 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4" id="decisionCards"></div>
+
+            <!-- 下一步 5 步驟（滿版呈現） -->
+            <div class="exec-card rounded-2xl p-5 sm:p-6 space-y-4">
+                <h3 class="text-base font-bold text-slate-900">下一步 5 步驟推進順序</h3>
+                <ol class="space-y-2.5 text-xs sm:text-sm text-slate-700">
+                    <li class="flex gap-3 items-start p-3 rounded-xl bg-slate-50">
+                        <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center shrink-0">1</span>
+                        <div><strong class="text-slate-900">索取 5 份建置底稿：</strong>廠商／商品主檔、最低出貨與滿箱規則、代工拆成本案例、3 套現有報表樣張（價差／股東帳／高格匯入格式）、票券與效期清冊。</div>
+                    </li>
+                    <li class="flex gap-3 items-start p-3 rounded-xl bg-slate-50">
+                        <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center shrink-0">2</span>
+                        <div><strong class="text-slate-900">開發測試後台 V1：</strong>優先落地<strong class="text-red-600">下單防呆＋廠商彙總自動派單＋異常標紅</strong>，交付採購實際試用驗證。</div>
+                    </li>
+                    <li class="flex gap-3 items-start p-3 rounded-xl bg-slate-50">
+                        <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center shrink-0">3</span>
+                        <div><strong class="text-slate-900">同步拍板 3 項內規：</strong>結帳區間、門市截單與緊急單規則、採購最終修改權。</div>
+                    </li>
+                    <li class="flex gap-3 items-start p-3 rounded-xl bg-slate-50">
+                        <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center shrink-0">4</span>
+                        <div><strong class="text-slate-900">推進月結自動化：</strong>V1 穩定後接續開發 BOM 多段成本拆分、同源三表與高格財務拋轉檔。</div>
+                    </li>
+                    <li class="flex gap-3 items-start p-3 rounded-xl bg-slate-50">
+                        <span class="w-6 h-6 rounded-full bg-teal-600 text-white font-bold flex items-center justify-center shrink-0">5</span>
+                        <div><strong class="text-slate-900">數據達標才調整編制：</strong>依 6 大驗收指標與月結／年節尖峰驗證結果決定轉調時機，<strong class="text-red-600">不以日期硬砍人</strong>。</div>
+                    </li>
+                </ol>
+            </div>
+        </section>
+
+        </div><!-- 結束分頁一：採購部 -->
+
+        <!-- ==================== 分頁二：會計部（待建構） ==================== -->
+        <section id="dept-accounting" class="dept-panel hidden" aria-label="會計部改善計畫">
+            <div class="exec-card rounded-3xl p-10 sm:p-16 text-center space-y-4">
+                <div class="w-20 h-20 mx-auto rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center p-2.5">
+                    <svg class="w-full h-full text-slate-400" fill="currentColor" aria-label="手舞足道標誌">
+                        <use href="#swzd-emblem"></use>
+                    </svg>
+                </div>
+                <div class="inline-flex items-center px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">
+                    會計部改善計畫
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">待建構</h2>
+                <p class="text-sm text-slate-500 max-w-md mx-auto leading-relaxed">
+                    本分頁預留給會計部流程訪談與改善評估內容，將於資料彙整完成後更新呈現。
+                </p>
+            </div>
+        </section>
+
+        <!-- ==================== 頁尾 ==================== -->
+        <footer class="border-t border-slate-200 pt-5 pb-10 flex flex-wrap items-center justify-center gap-2 text-xs text-slate-400">
+            <svg class="w-5 h-5 text-slate-500 shrink-0" fill="currentColor" aria-hidden="true">
+                <use href="#swzd-emblem"></use>
+            </svg>
+            <span>手舞足道｜部門改善計畫書｜內部管理層呈報文件｜整理日期：2026-12-17｜支援列印與互動決策記錄</span>
+        </footer>
+    </main>
+
+    <!-- 訊息提示框 -->
+    <div id="toastBox" class="no-print fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg"></div>
+
+    <!-- ==================== 互動邏輯與圖表繪製 ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------- 1. 核心資料 ----------
+            const STOCK_DATA = [
+                { key: 'shiquan', label: '十全', qty: 3840, color: '#dc2626' },
+                { key: 'original', label: '原味', qty: 3184, color: '#0d9488' },
+                { key: 'collagen', label: '膠原', qty: 3127, color: '#334155' }
+            ];
+            const TOTAL_STOCK = 10151;
+
+            const HOURS_DATA = [
+                { label: '派單與群組貼單', before: 12.5, after: 0.5 },
+                { label: '審單與退改追單', before: 3.0, after: 1.0 },
+                { label: '月結報表與高格*', before: 4.0, after: 0.8 },
+                { label: '編碼／票券／教學', before: 4.5, after: 0.5 },
+                { label: '比價與策略管理', before: 2.0, after: 8.0 }
+            ];
+
+            const PAIN_POINTS = [
+                { id: 1, title: '現況規模與人力失衡', badge: '假性充足', badgeCls: 'bg-slate-100 text-slate-700', summary: '管理 22 家門市、約 150 家建檔廠商（每月北中南約 50 家常態往來）。團隊 1 位 6 年老手＋2 位新人（1 月／4 月），核心判斷與覆核全壓在老手身上。' },
+                { id: 2, title: '門市下單無前端防呆', badge: '退單耗時', badgeCls: 'bg-red-100 text-red-700', summary: '週四／週一下單後總監未必熟各廠規則。系統無「混搭滿箱」限制：花茶／花沐然（250 分裝、1,000 包湊箱）、煮湯包（30 大包）、雞湯（30 包／箱）；特殊單位如 Kelvin／電商竟然須手動開關限制。採購無最終修改權，退回重跑每週耗約 1 小時且時間破碎。' },
+                { id: 3, title: 'LINE 群組逐一貼單派單', badge: '最耗時第 1 項', badgeCls: 'bg-red-100 text-red-700', summary: '一廠商一群組，採購須把 22 店訂單整理貼到約 50 家群組或填廠商表單（自動化預估每日省 2～3 小時）。多數廠商拒學我方後台；個人／公務 LINE 訊息亦不利交接。' },
+                { id: 4, title: '開辦與低頻設備無建檔', badge: '規格斷鏈', badgeCls: 'bg-amber-100 text-amber-800', summary: '生財器具、維修品、制服與淘寶貨（1～10 年才買一次）常由主管或老闆先行購買未經採購建檔；未來更換無尺寸規格照片，須重新詢問與比價。' },
+                { id: 5, title: '主數據靠經驗與歷史遺失', badge: '新人難上手', badgeCls: 'bg-amber-100 text-amber-800', summary: '系統更換過約 3 次，舊備註分散；現行系統只記當下價格，無歷史報價歷程。不同區門市供貨商不同，過去手工編制各店條碼本；替代品切換未公告造成盤點混淆。' },
+                { id: 6, title: '多段代工成本與一件事做三邊', badge: '錯帳風險', badgeCls: 'bg-red-100 text-red-700', summary: '茶包／周邊含約 4 段成本（鋁袋、內袋、標籤、外盒＋茶葉代工），包材先整批付、茶葉按月請款，但系統僅存合併成本價。採購須手算拆分、另做 22 份股東 Excel，月初花 1～2 天手動 Key 進高格，每 2 個月約錯 1 次。' },
+                { id: 7, title: '財務結帳區間與跨月協調', badge: '待確認', badgeCls: 'bg-red-100 text-red-700', summary: '結帳區間需確認為「上月 26 至本月 25 日」還是「27 至 26 日」。月底出貨日、到貨日、盤點日與發票日不同步時（含連假延遲），須人工與廠商及財務協調歸屬月。' },
+                { id: 8, title: '盤點、庫存與效期風險', badge: '呆滯紅燈', badgeCls: 'bg-red-100 text-red-700', summary: '總倉分散 3 倉點（2 倉直接關聯進銷存），安全庫存多靠採購自判。門市公務機掃碼過慢仍靠紙本盤點。食品如滴雞精效期 18 個月，總倉積壓約 10,151 包恐面臨過期報廢。' },
+                { id: 9, title: '票券配號與歷史舊券管理', badge: '人工 Excel', badgeCls: 'bg-teal-100 text-teal-800', summary: '空白票券流水號配發門市靠 Excel 登記，可印製金額也靠人工計算；舊券封存重建後新店漏導造成大直店核銷異常；無溯源舊回饋券短期維持人工回收。' },
+                { id: 10, title: '辰運 POS、套組與新品斷裂', badge: '凌晨切價高壓', badgeCls: 'bg-indigo-100 text-indigo-800', summary: '套組買送無法任選多品項數量；行銷常上線前壓線通知；各店價差無複製、測試版與排程功能，春節加價須凌晨手動切換、怕誤按影響師傅抽成。新品常在貨已配門市後才通知採購補建料號、POS、廠商帳戶與發票設定，定價簽核也常卡關。' },
+                { id: 11, title: '被動式比價與單一廠商風險', badge: '缺議價時間', badgeCls: 'bg-slate-100 text-slate-700', summary: '平時沒時間主動比價，多在漲價後才查。如酒精現行約 235 元對比網路低於 200 元，但須併評運費、品牌與缺貨保障；核心必需品應建立 A／B 備援廠。' }
+            ];
+
+            const SOLUTIONS = [
+                { priority: 'P0', num: '01', title: '門市下單規則引擎與權限', owner: '資訊・營運・採購', problem: '混搭滿箱漏檢、退單來回等回覆、Kelvin 須手動開關限制。', action: '前端鎖定「整單最低量＋混搭滿箱」未符禁送；開立 Kelvin／電商白名單；異常數量紅字警示；賦予採購最終修改權（留紀錄）；硬性截單逾時排下週並連動總監績效。', impact: '消除退單重跑與等待破碎工時，每週至少省 1 小時以上。' },
+                { priority: 'P0', num: '02', title: '一鍵彙總派單與連假公告', owner: '資訊・採購', problem: '逐群貼約 50 家廠商 LINE 群組最耗時，廠商拒學新系統。', action: '系統依廠商自動彙整 22 店成 1 份，透過 Email／官方 LINE API／PDF 一鍵發送並留存回覆紀錄；內建連假與年節各廠截單公告板。', impact: '下單日預估每日省下 2～3 小時重複貼單工時。' },
+                { priority: 'P0', num: '03', title: '商品／開辦品主數據建檔', owner: '採購新人・營運', problem: '開辦設備無規格照片、歷史價格無紀錄、條碼本逐店重做。', action: '匯入現況資料並清除冗欄，納入開辦品尺寸、位置、照片、保固；保留歷史價格與生效日；全集團統一編碼與排序，停用低效公務機強迫掃碼。', impact: '知識去個人化，讓新人與備援人員快速上手。' },
+                { priority: 'P1', num: '04', title: 'BOM 多段成本拆分與歷程', owner: '資訊・採購・財務', problem: '茶包／周邊約 4 段成本混在單一成本價，手算換算容易錯。', action: '建立原料／包材／標籤／代工拆解子表，對應各自廠商與付款模式（整批先付與月結實出），同步呈現門市價、總部毛利與應付金額。', impact: '消滅人工反推換算與代工請款爭議。' },
+                { priority: 'P1', num: '05', title: '三方核對・同源三表・高格拋轉', owner: '資訊・財務・採購', problem: '22 份股東 Excel 人工做，高格重複 Key 單耗時 1～2 天且偶有錯帳。', action: '自動比對採購／出貨／收貨／發票並標記跨月異常；同一資料庫依權限產出價差、門店與股東報表；高格財務系統改匯入檔或 API 一鍵拋轉。', impact: '月初登打從 1～2 天壓至數小時覆核，錯帳率大幅歸零。' },
+                { priority: 'P1', num: '06', title: '庫存・效期預警與金額控管盤點', owner: '倉管・採購・營運', problem: '滴雞精囤積總倉面臨報廢、細項盤點無效益、替代品混淆。', action: '食品批次設效期紅線（剩 6 月提醒、剩 3 月或 1/3 列即期出清）並建議配發高銷量店；盤點改以「控管總金額比例＋高價重點實盤」為主；替代品自動公告。', impact: '降低資金積壓與報廢損失，消除無意義細項追查。' },
+                { priority: 'P2', num: '07', title: '票券配號自動化與新店繼承', owner: '資訊・營運', problem: '流水號靠 Excel、額度靠手算、大直店新開漏導舊券。', action: '系統化登記批次、券號區間、配發與作廢；自動依電子／紙本規則與庫存計算可印製金額；新店自動繼承所有有效歷史券種。', impact: '杜絕新店核銷異常與票券流水號對帳誤差。' },
+                { priority: 'P2', num: '08', title: '辰運 POS 設定版本化與排程', owner: '資訊・行銷・營運', problem: '套組無法任選、各店價差無複製、年節須凌晨手動切換。', action: '支援套組混搭任選多件；價格與活動可複製、設測試版預覽及預約生效時間自動隱藏舊按鍵；過渡期訂定行銷提前送件時限。', impact: '免除凌晨加班手動切價與按錯影響師傅抽成壓力。' },
+                { priority: 'P2', num: '09', title: '新品上市把關機制', owner: '行銷・總部・採購・財務', problem: '貨已配到店才補建料號與 POS，定價審核久拖。', action: '硬性規範：未完成「建檔＋定價簽核（設時限）＋POS＋行銷方案＋廠商帳戶發票＋門市公告」前不得配貨發店，跨部門同張清單簽核。', impact: '終結門市收貨不知用途與採購最後一刻補洞亂象。' },
+                { priority: 'P2', num: '10', title: '主動比價與 A／B 備援廠商', owner: '採購主責', problem: '漲價才被動比價，單一廠商議價空間有限且有斷貨風險。', action: '每月系統自動列出前 20 名高額、漲價或價差異常品項清單；必需品建置 A／B 雙廠商並綜合考量運費、交期與缺貨優先權。', impact: '真正發揮採購成本節降與供應鏈韌性價值。' }
+            ];
+
+            const CONDITIONS = [
+                '下單規則引擎與自動派單上線，正常單不需人工逐筆檢查',
+                'BOM 多段成本、三方核對與高格拋轉完成，免月初 Key 1～2 天',
+                '門市截止時間、緊急單規則與採購修改權由管理層正式背書執行',
+                '商品與開辦品主數據清理完畢，特例寫入系統而非留在個人腦中',
+                '完成 1 位跨部門兼任備援培訓，權限與操作紀錄完整可接手',
+                '連續通過 2～3 次月結及 1 次連假／年節尖峰，無重大延誤錯帳'
+            ];
+
+            const DECISIONS = [
+                { id: 'd1', title: '滴雞精庫存強制配店與促銷案', desc: '是否授權將總倉約 10,151 包滴雞精依銷量配發門市與電商，並由行銷搭配組合買贈優先去化十全？', status: '待拍板' },
+                { id: 'd2', title: '門市截單鎖定與採購最終修改權', desc: '是否核准逾期下單改排下週、急件走門市調撥／總監核准連動績效，並授權採購直接依確認修單？', status: '待拍板' },
+                { id: 'd3', title: '採購 3→1 轉型節奏與驗收制', desc: '是否同意建置期維持 3 人清理資料，待系統上線並通過月結與尖峰 KPI 後才執行轉調精簡？', status: '待拍板' }
+            ];
+
+            // ---------- 2. 狀態管理 ----------
+            let currentDept = 'procurement';
+            let currentUnitPrice = 55;
+            let currentSolFilter = 'ALL';
+            let painAllExpanded = false;
+            const checkedConds = new Set();
+
+            // ---------- 3. 安全工具函式 ----------
+            function formatNTD(num) {
+                return 'NT$ ' + Math.round(num).toLocaleString('zh-Hant-TW');
+            }
+
+            function showToast(msg) {
+                const box = document.getElementById('toastBox');
+                if (!box) return;
+                box.textContent = msg;
+                box.classList.remove('hidden', 'toast-show');
+                void box.offsetWidth;
+                box.classList.add('toast-show');
+                setTimeout(function () {
+                    box.classList.add('hidden');
+                }, 2600);
+            }
+
+            function copyTextFallback(text) {
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = text;
+                    ta.setAttribute('readonly', '');
+                    ta.style.position = 'fixed';
+                    ta.style.left = '-9999px';
+                    document.body.appendChild(ta);
+                    ta.select();
+                    const ok = document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    if (ok) {
+                        showToast('已複製 LINE 決策摘要，可直接貼上呈報！');
+                    } else {
+                        showToast('複製失敗，請手動選取內容複製');
+                    }
+                } catch (err) {
+                    showToast('目前瀏覽器不支援一鍵複製');
+                }
+            }
+
+            // ---------- 4. 滴雞精成本更新與圓餅圖（圖表函式庫與內建向量圖備援） ----------
+            function updateRiskCostUI() {
+                try {
+                    const totalVal = TOTAL_STOCK * currentUnitPrice;
+                    const elTotal = document.getElementById('riskTotalValue');
+                    if (elTotal) elTotal.textContent = formatNTD(totalVal);
+
+                    const elShiquan = document.getElementById('costShiquan');
+                    const elOriginal = document.getElementById('costOriginal');
+                    const elCollagen = document.getElementById('costCollagen');
+                    if (elShiquan) elShiquan.textContent = formatNTD(3840 * currentUnitPrice);
+                    if (elOriginal) elOriginal.textContent = formatNTD(3184 * currentUnitPrice);
+                    if (elCollagen) elCollagen.textContent = formatNTD(3127 * currentUnitPrice);
+
+                    const buttons = document.querySelectorAll('.price-btn');
+                    buttons.forEach(function (btn) {
+                        const p = Number(btn.getAttribute('data-price'));
+                        if (p === currentUnitPrice) {
+                            btn.className = 'price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-red-600 text-white border border-red-600 shadow-sm transition cursor-pointer';
+                        } else {
+                            btn.className = 'price-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer';
+                        }
+                    });
+                } catch (e) {
+                    console.error('更新風險成本失敗：', e);
+                }
+            }
+
+            function renderStockDonut() {
+                const container = document.getElementById('stockDonutContainer');
+                if (!container) return;
+                container.innerHTML = '';
+
+                try {
+                    if (typeof window.d3 !== 'undefined') {
+                        const size = 176;
+                        const radius = size / 2;
+                        const innerR = 52;
+                        const outerR = 80;
+
+                        const svg = window.d3.select(container)
+                            .append('svg')
+                            .attr('viewBox', '0 0 ' + size + ' ' + size)
+                            .attr('class', 'w-full h-full');
+
+                        const g = svg.append('g')
+                            .attr('transform', 'translate(' + radius + ',' + radius + ')');
+
+                        const pie = window.d3.pie().value(function (d) { return d.qty; }).sort(null);
+                        const arc = window.d3.arc().innerRadius(innerR).outerRadius(outerR).padAngle(0.025).cornerRadius(4);
+
+                        g.selectAll('path')
+                            .data(pie(STOCK_DATA))
+                            .enter()
+                            .append('path')
+                            .attr('d', arc)
+                            .attr('fill', function (d) { return d.data.color; })
+                            .append('title')
+                            .text(function (d) {
+                                return d.data.label + '：' + d.data.qty.toLocaleString() + ' 包 (' + ((d.data.qty / TOTAL_STOCK) * 100).toFixed(1) + '%)';
+                            });
+
+                        g.append('text')
+                            .attr('text-anchor', 'middle')
+                            .attr('dy', '-0.25em')
+                            .attr('fill', '#64748b')
+                            .attr('font-size', '11')
+                            .attr('font-weight', '600')
+                            .text('總倉合計');
+
+                        g.append('text')
+                            .attr('text-anchor', 'middle')
+                            .attr('dy', '1.05em')
+                            .attr('fill', '#0f172a')
+                            .attr('font-size', '18')
+                            .attr('font-weight', '800')
+                            .text('10,151');
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('改用內建向量圓餅圖：', err);
+                }
+
+                // 內建向量備援甜甜圈圖（無外部依賴）
+                const r = 64;
+                const circ = 2 * Math.PI * r;
+                let offset = 0;
+                const circles = STOCK_DATA.map(function (d) {
+                    const seg = (d.qty / TOTAL_STOCK) * circ;
+                    const c = '<circle cx="88" cy="88" r="' + r + '" fill="none" stroke="' + d.color + '" stroke-width="24" stroke-dasharray="' + (seg - 2).toFixed(2) + ' ' + circ.toFixed(2) + '" stroke-dashoffset="' + (-offset).toFixed(2) + '" transform="rotate(-90 88 88)"></circle>';
+                    offset += seg;
+                    return c;
+                }).join('');
+
+                container.innerHTML =
+                    '<svg viewBox="0 0 176 176" class="w-full h-full">' +
+                    circles +
+                    '<text x="88" y="84" text-anchor="middle" fill="#64748b" font-size="11" font-weight="600">總倉合計</text>' +
+                    '<text x="88" y="106" text-anchor="middle" fill="#0f172a" font-size="18" font-weight="800">10,151</text>' +
+                    '</svg>';
+            }
+
+            // ---------- 5. 工時釋放長條圖（圖表函式庫與內建進度條備援） ----------
+            function renderHoursChart() {
+                const container = document.getElementById('hoursBarContainer');
+                if (!container) return;
+                container.innerHTML = '';
+
+                try {
+                    if (typeof window.d3 !== 'undefined') {
+                        const maxVal = 14;
+                        const labelW = 115;
+                        const rightPad = 44;
+                        const width = 660;
+                        const rowH = 44;
+                        const height = HOURS_DATA.length * rowH + 20;
+                        const chartW = width - labelW - rightPad;
+
+                        const x = window.d3.scaleLinear().domain([0, maxVal]).range([0, chartW]);
+
+                        const svg = window.d3.select(container)
+                            .append('svg')
+                            .attr('viewBox', '0 0 ' + width + ' ' + height)
+                            .attr('class', 'w-full h-auto min-w-[300px]');
+
+                        // 垂直格線
+                        [0, 4, 8, 12].forEach(function (tick) {
+                            const tx = labelW + x(tick);
+                            svg.append('line')
+                                .attr('x1', tx).attr('y1', 4)
+                                .attr('x2', tx).attr('y2', height - 18)
+                                .attr('stroke', '#e2e8f0')
+                                .attr('stroke-dasharray', '3,3');
+                            svg.append('text')
+                                .attr('x', tx).attr('y', height - 2)
+                                .attr('text-anchor', 'middle')
+                                .attr('fill', '#94a3b8')
+                                .attr('font-size', '10')
+                                .text(tick + 'h');
+                        });
+
+                        HOURS_DATA.forEach(function (d, i) {
+                            const y = i * rowH + 10;
+                            svg.append('text')
+                                .attr('x', labelW - 10)
+                                .attr('y', y + 18)
+                                .attr('text-anchor', 'end')
+                                .attr('fill', '#1e293b')
+                                .attr('font-size', '12')
+                                .attr('font-weight', '600')
+                                .text(d.label);
+
+                            // 現況長條
+                            svg.append('rect')
+                                .attr('x', labelW).attr('y', y + 2)
+                                .attr('width', Math.max(2, x(d.before))).attr('height', 12)
+                                .attr('rx', 4).attr('fill', '#94a3b8');
+                            svg.append('text')
+                                .attr('x', labelW + x(d.before) + 6).attr('y', y + 12)
+                                .attr('fill', '#475569').attr('font-size', '10').attr('font-weight', '600')
+                                .text(d.before + 'h');
+
+                            // 目標長條
+                            svg.append('rect')
+                                .attr('x', labelW).attr('y', y + 17)
+                                .attr('width', Math.max(2, x(d.after))).attr('height', 12)
+                                .attr('rx', 4).attr('fill', '#0d9488');
+                            svg.append('text')
+                                .attr('x', labelW + x(d.after) + 6).attr('y', y + 27)
+                                .attr('fill', '#0f766e').attr('font-size', '10').attr('font-weight', '700')
+                                .text(d.after + 'h');
+                        });
+
+                        const note = document.createElement('p');
+                        note.className = 'text-[11px] text-slate-400 mt-1 text-right';
+                        note.textContent = '*月結報表與高格以月初集中工時攤算至單週平均（1～2 天 ≈ 16h／月 ≈ 4h／週）';
+                        container.appendChild(note);
+                        return;
+                    }
+                } catch (err) {
+                    console.warn('改用內建進度條圖表：', err);
+                }
+
+                // 內建進度條備援
+                const rows = HOURS_DATA.map(function (d) {
+                    const bPct = Math.min(100, (d.before / 14) * 100).toFixed(1);
+                    const aPct = Math.min(100, (d.after / 14) * 100).toFixed(1);
+                    return (
+                        '<div class="space-y-1">' +
+                        '<div class="flex justify-between text-xs font-semibold text-slate-800"><span>' + d.label + '</span><span class="text-slate-500">' + d.before + 'h → <strong class="text-teal-700">' + d.after + 'h</strong></span></div>' +
+                        '<div class="h-2.5 bg-slate-100 rounded overflow-hidden"><div class="h-full bg-slate-400 rounded" style="width:' + bPct + '%"></div></div>' +
+                        '<div class="h-2.5 bg-slate-100 rounded overflow-hidden"><div class="h-full bg-teal-600 rounded" style="width:' + aPct + '%"></div></div>' +
+                        '</div>'
+                    );
+                }).join('');
+                container.innerHTML = '<div class="space-y-3">' + rows + '<p class="text-[11px] text-slate-400 text-right">*月結報表與高格以月初集中工時攤算至單週平均</p></div>';
+            }
+
+            // ---------- 6. 渲染 11 大痛點 ----------
+            function renderPainPoints() {
+                const grid = document.getElementById('painPointGrid');
+                if (!grid) return;
+
+                grid.innerHTML = PAIN_POINTS.map(function (p) {
+                    const isOpen = painAllExpanded || p.id <= 2;
+                    return (
+                        '<div class="exec-card rounded-2xl overflow-hidden pain-card ' + (isOpen ? 'accordion-open' : '') + '">' +
+                        '<button type="button" class="pain-toggle w-full p-4 flex items-center justify-between gap-3 text-left hover:bg-slate-50/80 transition cursor-pointer">' +
+                        '<div class="flex items-center gap-2.5 min-w-0">' +
+                        '<span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">' + p.id + '</span>' +
+                        '<div class="min-w-0">' +
+                        '<div class="text-sm font-bold text-slate-900 truncate">' + p.title + '</div>' +
+                        '<span class="inline-block mt-0.5 px-2 py-0.5 rounded-full text-[10px] font-bold ' + p.badgeCls + '">' + p.badge + '</span>' +
+                        '</div>' +
+                        '</div>' +
+                        '<svg class="accordion-arrow no-print w-4 h-4 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>' +
+                        '</button>' +
+                        '<div class="pain-body print-expand px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 ' + (isOpen ? '' : 'hidden') + '">' +
+                        p.summary +
+                        '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                grid.querySelectorAll('.pain-toggle').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const card = btn.closest('.pain-card');
+                        if (!card) return;
+                        const body = card.querySelector('.pain-body');
+                        if (!body) return;
+                        const willOpen = body.classList.contains('hidden');
+                        body.classList.toggle('hidden', !willOpen);
+                        card.classList.toggle('accordion-open', willOpen);
+                    });
+                });
+            }
+
+            // ---------- 7. 渲染 10 項優化方案 ----------
+            function renderSolutions() {
+                const grid = document.getElementById('solutionsGrid');
+                if (!grid) return;
+
+                const list = currentSolFilter === 'ALL'
+                    ? SOLUTIONS
+                    : SOLUTIONS.filter(function (s) { return s.priority === currentSolFilter; });
+
+                const pColor = {
+                    P0: 'bg-red-100 text-red-700 border-red-200',
+                    P1: 'bg-amber-100 text-amber-800 border-amber-200',
+                    P2: 'bg-teal-100 text-teal-800 border-teal-200'
+                };
+
+                grid.innerHTML = list.map(function (s) {
+                    return (
+                        '<div class="exec-card rounded-2xl p-5 space-y-3 flex flex-col justify-between">' +
+                        '<div class="space-y-2.5">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                        '<div class="flex items-center gap-2">' +
+                        '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ' + pColor[s.priority] + '">' + s.priority + '</span>' +
+                        '<span class="text-xs font-bold text-slate-400">方案 ' + s.num + '</span>' +
+                        '</div>' +
+                        '<span class="text-[11px] font-medium text-slate-500">權責：' + s.owner + '</span>' +
+                        '</div>' +
+                        '<h3 class="text-base font-bold text-slate-900">' + s.title + '</h3>' +
+                        '<p class="text-xs text-slate-600"><strong class="text-slate-800">現況痛點：</strong><span class="text-red-600 font-medium">' + s.problem + '</span></p>' +
+                        '<p class="text-xs text-slate-700 leading-relaxed"><strong class="text-slate-900">具體做法：</strong>' + s.action + '</p>' +
+                        '</div>' +
+                        '<div class="pt-2.5 border-t border-slate-100 text-xs">' +
+                        '<strong class="text-slate-700">預期效益：</strong><strong class="text-red-600">' + s.impact + '</strong>' +
+                        '</div>' +
+                        '</div>'
+                    );
+                }).join('');
+            }
+
+            // ---------- 8. 渲染 6 大可行條件互動檢核表 ----------
+            function renderConditions() {
+                const list = document.getElementById('condList');
+                if (!list) return;
+
+                list.innerHTML = CONDITIONS.map(function (text, idx) {
+                    const checked = checkedConds.has(idx);
+                    return (
+                        '<label class="flex items-start gap-3 p-3 rounded-xl border transition cursor-pointer ' +
+                        (checked ? 'bg-teal-50 border-teal-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100/80') + '">' +
+                        '<input type="checkbox" data-idx="' + idx + '" class="cond-chk mt-0.5 w-4 h-4 accent-teal-600 rounded shrink-0" ' + (checked ? 'checked' : '') + '>' +
+                        '<span class="leading-relaxed ' + (checked ? 'text-teal-950 font-semibold' : 'text-slate-700') + '">' + text + '</span>' +
+                        '</label>'
+                    );
+                }).join('');
+
+                list.querySelectorAll('.cond-chk').forEach(function (chk) {
+                    chk.addEventListener('change', function () {
+                        const i = Number(chk.getAttribute('data-idx'));
+                        if (chk.checked) checkedConds.add(i);
+                        else checkedConds.delete(i);
+                        updateConditionProgress();
+                        renderConditions();
+                    });
+                });
+                updateConditionProgress();
+            }
+
+            function updateConditionProgress() {
+                const count = checkedConds.size;
+                const txt = document.getElementById('condProgressText');
+                const bar = document.getElementById('condProgressBar');
+                if (txt) txt.textContent = count + ' / ' + CONDITIONS.length;
+                if (bar) bar.style.width = ((count / CONDITIONS.length) * 100).toFixed(0) + '%';
+            }
+
+            // ---------- 9. 渲染 3 張管理層拍板互動卡 ----------
+            const STATUS_ORDER = ['待拍板', '同意執行', '需再討論'];
+            const STATUS_STYLE = {
+                '待拍板': 'bg-amber-100 text-amber-800 border-amber-300',
+                '同意執行': 'bg-teal-600 text-white border-teal-600',
+                '需再討論': 'bg-red-100 text-red-700 border-red-300'
+            };
+
+            function renderDecisions() {
+                const box = document.getElementById('decisionCards');
+                if (!box) return;
+
+                box.innerHTML = DECISIONS.map(function (d, idx) {
+                    return (
+                        '<div class="exec-card rounded-2xl p-5 flex flex-col justify-between gap-4">' +
+                        '<div class="space-y-2">' +
+                        '<div class="flex items-center justify-between gap-2">' +
+                        '<span class="text-xs font-bold text-slate-400">拍板項 0' + (idx + 1) + '</span>' +
+                        '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ' + STATUS_STYLE[d.status] + '">' + d.status + '</span>' +
+                        '</div>' +
+                        '<h3 class="text-sm sm:text-base font-bold text-slate-900">' + d.title + '</h3>' +
+                        '<p class="text-xs text-slate-600 leading-relaxed">' + d.desc + '</p>' +
+                        '</div>' +
+                        '<button type="button" data-did="' + d.id + '" class="decision-btn no-print w-full py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer">' +
+                        '點擊切換決策狀態' +
+                        '</button>' +
+                        '</div>'
+                    );
+                }).join('');
+
+                box.querySelectorAll('.decision-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        const id = btn.getAttribute('data-did');
+                        const target = DECISIONS.find(function (x) { return x.id === id; });
+                        if (!target) return;
+                        const nextIdx = (STATUS_ORDER.indexOf(target.status) + 1) % STATUS_ORDER.length;
+                        target.status = STATUS_ORDER[nextIdx];
+                        renderDecisions();
+                    });
+                });
+            }
+
+            // ---------- 10. 產出並複製 LINE 決策摘要 ----------
+            function handleCopySummary() {
+                if (currentDept !== 'procurement') {
+                    showToast('會計部內容待建構，暫無摘要可複製');
+                    return;
+                }
+                const estTotal = formatNTD(TOTAL_STOCK * currentUnitPrice);
+                const decisionLines = DECISIONS.map(function (d, i) {
+                    return (i + 1) + '. ' + d.title + '：[' + d.status + ']';
+                }).join('\n');
+
+                const summary = [
+                    '【採購流程優化與 3 轉 1 評估摘要｜2026-12-17】',
+                    '',
+                    '▸ 核心結論：',
+                    '短期無法直接 3 人砍 1 人；系統上線並通過 2～3 次月結＋尖峰驗證後，目標採「1 位採購主責＋系統自動化＋1 位跨部門兼任備援」。',
+                    '',
+                    '▸ 緊急紅燈（滴雞精總倉積壓）：',
+                    '合計約 10,151 包（十全 3,840／原味 3,184／膠原 3,127）',
+                    '以每包 $' + currentUnitPrice + ' 推估積壓：' + estTotal,
+                    '效期至 2028/04/05（1/3 即期紅線：2027/10/05），建議儘速強制配發門市／電商並組合促銷去化十全。',
+                    '',
+                    '▸ 預估自動化效益：',
+                    '• 一鍵彙總派單：每日省約 2～3 小時',
+                    '• 月結報表與高格拋轉：月初省約 1～2 天',
+                    '• 6 大縮編條件目前達成：' + checkedConds.size + ' / ' + CONDITIONS.length,
+                    '',
+                    '▸ 拍板事項進度：',
+                    decisionLines
+                ].join('\n');
+
+                copyTextFallback(summary);
+            }
+
+            // ---------- 11. 部門分頁切換（供未來擴充更多部門） ----------
+            function switchDepartment(deptKey) {
+                currentDept = deptKey;
+
+                // 切換各部門內容面板顯示狀態
+                document.querySelectorAll('.dept-panel').forEach(function (panel) {
+                    panel.classList.toggle('hidden', panel.id !== 'dept-' + deptKey);
+                });
+
+                // 切換頂部快速導覽列與複製摘要按鈕
+                const quickNav = document.getElementById('procurementQuickNav');
+                const btnCopyTop = document.getElementById('btnCopyTop');
+                const isProcurement = deptKey === 'procurement';
+                if (quickNav) {
+                    quickNav.classList.toggle('lg:flex', isProcurement);
+                }
+                if (btnCopyTop) {
+                    btnCopyTop.classList.toggle('hidden', !isProcurement);
+                }
+
+                // 更新分頁按鈕選取樣式與狀態徽章
+                document.querySelectorAll('.dept-tab').forEach(function (tab) {
+                    const key = tab.getAttribute('data-dept-tab');
+                    const active = key === deptKey;
+                    const badge = tab.querySelector('span:last-child');
+                    tab.setAttribute('aria-selected', active ? 'true' : 'false');
+                    if (active) {
+                        tab.className = 'dept-tab inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white shadow-sm transition cursor-pointer';
+                        if (badge) badge.className = 'px-1.5 py-0.5 rounded-md bg-teal-500/20 text-teal-300 text-[10px] font-semibold';
+                    } else {
+                        tab.className = 'dept-tab inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-transparent text-slate-600 hover:bg-white hover:text-slate-900 transition cursor-pointer';
+                        if (badge) badge.className = 'px-1.5 py-0.5 rounded-md bg-slate-200 text-slate-500 text-[10px] font-semibold';
+                    }
+                });
+
+                // 切換回採購部時確保圖表尺寸正常並捲回頂端
+                if (isProcurement) {
+                    renderStockDonut();
+                    renderHoursChart();
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ---------- 12. 事件綁定與初始化 ----------
+            function initApp() {
+                // 渲染主要區塊
+                updateRiskCostUI();
+                renderStockDonut();
+                renderHoursChart();
+                renderPainPoints();
+                renderSolutions();
+                renderConditions();
+                renderDecisions();
+
+                // 部門分頁切換事件
+                document.querySelectorAll('.dept-tab').forEach(function (tab) {
+                    tab.addEventListener('click', function () {
+                        const key = tab.getAttribute('data-dept-tab');
+                        if (key) switchDepartment(key);
+                    });
+                });
+
+                // 單價切換按鈕
+                document.querySelectorAll('.price-btn').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        currentUnitPrice = Number(btn.getAttribute('data-price')) || 55;
+                        updateRiskCostUI();
+                    });
+                });
+
+                // 現況 / 目標架構分頁切換
+                const tabCurrent = document.getElementById('tabCurrent');
+                const tabTarget = document.getElementById('tabTarget');
+                const panelCurrent = document.getElementById('panelCurrent');
+                const panelTarget = document.getElementById('panelTarget');
+
+                if (tabCurrent && tabTarget && panelCurrent && panelTarget) {
+                    tabCurrent.addEventListener('click', function () {
+                        panelCurrent.classList.remove('hidden');
+                        panelTarget.classList.add('hidden');
+                        tabCurrent.className = 'arch-tab px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+                        tabTarget.className = 'arch-tab px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                    });
+                    tabTarget.addEventListener('click', function () {
+                        panelTarget.classList.remove('hidden');
+                        panelCurrent.classList.add('hidden');
+                        tabTarget.className = 'arch-tab px-4 py-1.5 rounded-lg text-xs font-bold bg-white text-slate-900 shadow-sm transition cursor-pointer';
+                        tabCurrent.className = 'arch-tab px-4 py-1.5 rounded-lg text-xs font-bold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+                    });
+                }
+
+                // 痛點全部展開 / 收合
+                const btnToggleAllPain = document.getElementById('btnToggleAllPain');
+                if (btnToggleAllPain) {
+                    btnToggleAllPain.addEventListener('click', function () {
+                        painAllExpanded = !painAllExpanded;
+                        renderPainPoints();
+                    });
+                }
+
+                // 優化方案篩選
+                document.querySelectorAll('.sol-filter').forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        currentSolFilter = btn.getAttribute('data-filter') || 'ALL';
+                        document.querySelectorAll('.sol-filter').forEach(function (b) {
+                            const f = b.getAttribute('data-filter');
+                            if (f === currentSolFilter) {
+                                b.className = 'sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-slate-900 text-white transition cursor-pointer shrink-0';
+                            } else if (f === 'P0') {
+                                b.className = 'sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-white text-red-600 border border-red-200 hover:bg-red-50 transition cursor-pointer shrink-0';
+                            } else if (f === 'P1') {
+                                b.className = 'sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-white text-amber-700 border border-amber-200 hover:bg-amber-50 transition cursor-pointer shrink-0';
+                            } else if (f === 'P2') {
+                                b.className = 'sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-white text-teal-700 border border-teal-200 hover:bg-teal-50 transition cursor-pointer shrink-0';
+                            } else {
+                                b.className = 'sol-filter px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-700 border border-slate-300 hover:bg-slate-100 transition cursor-pointer shrink-0';
+                            }
+                        });
+                        renderSolutions();
+                    });
+                });
+
+                // 列印與複製按鈕
+                const btnPrint = document.getElementById('btnPrint');
+                if (btnPrint) btnPrint.addEventListener('click', function () { window.print(); });
+                const btnCopyTop = document.getElementById('btnCopyTop');
+                if (btnCopyTop) btnCopyTop.addEventListener('click', handleCopySummary);
+                const btnCopyBottom = document.getElementById('btnCopyBottom');
+                if (btnCopyBottom) btnCopyBottom.addEventListener('click', handleCopySummary);
+
+                // 若圖表函式庫載入較慢，完成後再重繪一次升級為向量圖
+                window.addEventListener('load', function () {
+                    renderStockDonut();
+                    renderHoursChart();
+                });
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initApp);
+            } else {
+                initApp();
+            }
+        })();
+    </script>
+</body>
+</html>
